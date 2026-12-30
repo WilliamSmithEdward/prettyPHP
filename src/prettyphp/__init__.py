@@ -7,7 +7,7 @@ from prettyphp.formatter import FormatResult, FormattingError, format_details, f
 from prettyphp.parsing import PHPSyntaxError
 from prettyphp.settings import PRESETS, Settings, SettingsError
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "PRESETS",
