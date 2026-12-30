@@ -30,7 +30,7 @@ class Declarations(Statements):
             holder.leading = list(trailing)
             comments = self.leading_comments(holder, first_blank_allowed=False)
             assert isinstance(comments, list)
-            while comments and comments[-1] is HARDLINE:
+            while comments and (comments[-1] is HARDLINE or comments[-1] == " "):
                 comments.pop()
             if items:
                 parts.append(HARDLINE)

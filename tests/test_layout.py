@@ -274,3 +274,14 @@ def test_heredoc_nowdoc_shebang_preserved() -> None:
     )
     stable(src)
     check(src, src)
+
+
+def test_comment_on_closing_line_of_leading_block_comment_stays_in_place() -> None:
+    pure = "<?php\n\n/**\n * doc\n */ // inline\nfunction f()\n{\n}\n"
+    out = stable(pure)
+    assert out == "<?php\n\n/**\n * doc\n */ // inline\nfunction f() { }\n"
+
+    mixed = "<p>hi</p><?php\n\n/**\n * doc\n */# inline\n"
+    mixed_out = stable(mixed)
+    assert mixed_out == "<p>hi</p><?php\n/**\n * doc\n */ # inline"
+
