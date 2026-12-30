@@ -2,6 +2,17 @@
 
 Each release's section becomes the body of its GitHub release.
 
+## [1.0.1] - 2026-12-30
+
+The first published release on PyPI and GitHub, including all features from
+`1.0.0` plus a fuzzing fix found before publication:
+
+- Comments on the closing line of an own-line block comment (such as
+  `/** ... */ // note` or `/** ... */# note`) stay attached after the block
+  comment instead of attaching as trailing comments to an earlier token.
+  Found by Atheris fuzzing, with regression seeds added to
+  `tests/fuzz_corpus/php`.
+
 ## [1.0.0] - 2026-12-30
 
 The first release: an opinionated, fully configurable formatter for PHP,
