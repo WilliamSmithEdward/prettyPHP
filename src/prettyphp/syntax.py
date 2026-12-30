@@ -535,6 +535,7 @@ def _attach(data: bytes, tokens: list[Node], comments: list[Comment]) -> list[Co
     ci = 0
     previous_end = 0
     previous_token: Node | None = None
+    on_prev_token_line = False
     data_len = len(data)
     while ti < n_tok or ci < n_com:
         if ci < n_com and (ti >= n_tok or comments[ci].start < tokens[ti].start):
@@ -547,6 +548,8 @@ def _attach(data: bytes, tokens: list[Node], comments: list[Comment]) -> list[Co
                 nl_before = _count_newlines_range(data, previous_end, c_start)
             else:
                 nl_before = data.count(b"\n", previous_end, c_start)
+            if nl_before > 0:
+                on_prev_token_line = False
             comment.newlines_before = nl_before
             comment.own_line = nl_before > 0 or previous_end == 0
             following_end = tokens[ti].start if ti < n_tok else data_len
@@ -559,7 +562,7 @@ def _attach(data: bytes, tokens: list[Node], comments: list[Comment]) -> list[Co
                 comment.newline_after = _count_newlines_range(data, c_end, limit) > 0
             else:
                 comment.newline_after = data.find(b"\n", c_end, limit) >= 0
-            if previous_token is not None and nl_before == 0:
+            if previous_token is not None and on_prev_token_line:
                 previous_token.add_trailing(comment)
             elif ti < n_tok:
                 tokens[ti].add_leading(comment)
@@ -578,6 +581,7 @@ def _attach(data: bytes, tokens: list[Node], comments: list[Comment]) -> list[Co
                 tok.newlines_before = data.count(b"\n", previous_end, t_start)
             previous_end = tok.end
             previous_token = tok
+            on_prev_token_line = True
     return trailing_file
 
 

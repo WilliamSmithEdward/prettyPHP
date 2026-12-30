@@ -173,7 +173,8 @@ class Core:
                 if comment.newlines_before >= 2 and self.settings.max_blank_lines > 0:
                     parts.append(HARDLINE)
             run = [comment]
-            if comment.is_line and not comment.is_hash:
+            same_line_after_comment = i > 0 and comment.newlines_before == 0
+            if comment.is_line and not comment.is_hash and not same_line_after_comment:
                 while (
                     i + len(run) < len(comments)
                     and comments[i + len(run)].is_line
@@ -182,7 +183,7 @@ class Core:
                 ):
                     run.append(comments[i + len(run)])
             if len(run) > 1 or comment.is_line:
-                if comment.is_hash:
+                if comment.is_hash or same_line_after_comment:
                     parts.append(self.normalize_line_comment(comment.text))
                 else:
                     parts.append(self.line_comment_block(run))
@@ -462,7 +463,7 @@ class Core:
             return ""
         parts = self.leading_comments(close)
         assert isinstance(parts, list)
-        while parts and parts[-1] is HARDLINE:
+        while parts and (parts[-1] is HARDLINE or parts[-1] == " "):
             parts.pop()
         before: list[Doc] = [HARDLINE]
         if close.leading[0].newlines_before >= 2 and self.settings.max_blank_lines > 0:
