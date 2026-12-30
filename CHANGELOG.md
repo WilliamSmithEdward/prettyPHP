@@ -2,7 +2,7 @@
 
 Each release's section becomes the body of its GitHub release.
 
-## [0.1.0]
+## [1.0.0] - 2026-12-30
 
 The first release: an opinionated, fully configurable formatter for PHP,
 written in Python with `tree-sitter-php` and no PHP runtime dependency.

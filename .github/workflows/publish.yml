@@ -162,8 +162,8 @@ jobs:
           name: provenance
           path: provenance/
 
-      # Named for the release: prettyphp-0.1.0-security-report.md,
-      # prettyphp-0.1.0-malware-report.md, prettyphp-0.1.0-semgrep.sarif.
+      # Named for the release: prettyphp-1.0.0-security-report.md,
+      # prettyphp-1.0.0-malware-report.md, prettyphp-1.0.0-semgrep.sarif.
       - name: Name the reports after the release
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
