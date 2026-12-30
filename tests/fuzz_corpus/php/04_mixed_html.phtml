@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title><?= htmlspecialchars($title, ENT_QUOTES) ?></title></head>
+<body>
+<?php if ($items): ?>
+<ul>
+<?php foreach ($items as $item): ?>
+    <li><?= $item['name'] ?> (<?= $item['price'] * 100 ?>)</li>
+<?php endforeach; ?>
+</ul>
+<?php else: ?>
+<p>No items found.</p>
+<?php endif; ?>
+</body>
+</html>

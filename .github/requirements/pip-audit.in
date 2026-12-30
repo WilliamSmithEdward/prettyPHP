@@ -1,0 +1,5 @@
+# pip-audit, which the Security workflow's dependency audit runs from its own
+# venv against the runtime dependencies (runtime.txt). Compiled to
+# pip-audit.txt with exact versions and hashes:
+#   uv pip compile pip-audit.in --universal --generate-hashes --python-version 3.12 -o pip-audit.txt
+pip-audit==2.10.1
